@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>වෙළඳපොළ.lk | ශ්‍රී ලංකාවේ Online Marketplace</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,"Noto Sans Sinhala",sans-serif;
+}
+
+body{
+    background:#f5f6f8;
+    color:#17202a;
+}
+
+header{
+    background:#ffffff;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.top{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:800;
+    color:#1264d6;
+}
+
+.logo span{
+    color:#111827;
+}
+
+.post-btn{
+    background:#1264d6;
+    color:white;
+    border:0;
+    padding:11px 16px;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hero{
+    background:linear-gradient(135deg,#1264d6,#0645a5);
+    padding:35px 15px 45px;
+    color:white;
+}
+
+.hero-content{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:.9;
+    margin-bottom:22px;
+}
+
+.search{
+    background:white;
+    padding:8px;
+    border-radius:14px;
+    display:flex;
+    gap:7px;
+}
+
+.search input{
+    flex:1;
+    border:0;
+    outline:none;
+    padding:13px;
+    font-size:15px;
+    min-width:0;
+}
+
+.search button{
+    border:0;
+    background:#1264d6;
+    color:white;
+    padding:0 18px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:25px 15px;
+}
+
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.section-title h2{
+    font-size:21px;
+}
+
+.section-title a{
+    color:#1264d6;
+    font-size:14px;
+}
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+}
+
+.category{
+    background:white;
+    border-radius:14px;
+    padding:18px 8px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+    cursor:pointer;
+    transition:.2s;
+}
+
+.category:hover{
+    transform:translateY(-3px);
+}
+
+.icon{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.category p{
+    font-size:13px;
+    font-weight:bold;
+}
+
+.ads{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.ad{
+    background:white;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.07);
+}
+
+.ad-img{
+    height:150px;
+    background:#e9edf3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:55px;
+}
+
+.ad-info{
+    padding:13px;
+}
+
+.ad-info h3{
+    font-size:16px;
+    margin-bottom:7px;
+}
+
+.price{
+    color:#1264d6;
+    font-size:17px;
+    font-weight:bold;
+}
+
+.location{
+    color:#68707c;
+    font-size:12px;
+    margin-top:7px;
+}
+
+.featured{
+    margin-bottom:30px;
+}
+
+.badge{
+    display:inline-block;
+    background:#fff1c7;
+    color:#9a6800;
+    padding:4px 8px;
+    border-radius:5px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.cta{
+    background:white;
+    margin-top:25px;
+    padding:25px;
+    border-radius:16px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+.cta h2{
+    margin-bottom:8px;
+}
+
+.cta p{
+    color:#68707c;
+    margin-bottom:18px;
+}
+
+.cta button{
+    background:#1264d6;
+    color:white;
+    border:0;
+    padding:13px 25px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+    margin-top:30px;
+}
+
+footer p{
+    color:#aeb6c2;
+    font-size:13px;
+    margin-top:8px;
+}
+
+@media(max-width:800px){
+    .categories{
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    .ads{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px){
+    .logo{
+        font-size:19px;
+    }
+
+    .post-btn{
+        padding:9px 11px;
+        font-size:12px;
+    }
+
+    .hero h1{
+        font-size:25px;
+    }
+
+    .categories{
+        grid-template-columns:repeat(3,1fr);
+        gap:8px;
+    }
+
+    .category{
+        padding:13px 5px;
+    }
+
+    .icon{
+        font-size:25px;
+    }
+
+    .category p{
+        font-size:11px;
+    }
+
+    .ads{
+        grid-template-columns:repeat(2,1fr);
+        gap:10px;
+    }
+
+    .ad-img{
+        height:110px;
+    }
+
+    .ad-info{
+        padding:10px;
+    }
+
+    .ad-info h3{
+        font-size:13px;
+    }
+
+    .price{
+        font-size:14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        <div class="logo">වෙළඳපොළ<span>.lk</span></div>
+
+        <button class="post-btn" onclick="postAd()">
+            ＋ දැන්වීමක් දාන්න
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <h1>ශ්‍රී ලංකාවේ ඔබේම Online වෙළඳපොළ 🇱🇰</h1>
+
+        <p>Buy • Sell • Discover</p>
+
+        <div class="search">
+            <input id="searchInput"
+                   type="text"
+                   placeholder="ඔබ සොයන්නේ මොකක්ද?">
+
+            <button onclick="searchAds()">සොයන්න</button>
+        </div>
+
+    </div>
+</section>
+
+<main class="container">
+
+    <div class="section-title">
+        <h2>📦 Categories</h2>
+        <a href="#">සියල්ල බලන්න →</a>
+    </div>
+
+    <div class="categories">
+
+        <div class="category">
+            <div class="icon">🚗</div>
+            <p>වාහන</p>
+        </div>
+
+        <div class="category">
+            <div class="icon">📱</div>
+            <p>දුරකතන</p>
+        </div>
+
+        <div class="category">
+            <div class="icon">💻</div>
+            <p>Computers</p>
+        </div>
+
+        <div class="category">
+            <div class="icon">👕</div>
+            <p>ඇඳුම්</p>
+        </div>
+
+        <div class="category">
+            <div class="icon">
